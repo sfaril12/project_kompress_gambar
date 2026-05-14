@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <title>Compression Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .images { display: flex; gap: 20px; margin: 20px 0; }
+        .image-container { flex: 1; text-align: center; }
+        img { max-width: 100%; border: 1px solid #ccc; }
+        .matrices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .matrix img { max-width: 100%; }
+        .download-btn {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Compression Result (k = {{ k }})</h1>
+    
+    <div class="images">
+        <div class="image-container">
+            <h3>Original Image</h3>
+            <img src="{{ original_image }}" alt="Original">
+        </div>
+        <div class="image-container">
+            <h3>Compressed Image</h3>
+            <img src="{{ compressed_image }}" alt="Compressed">
+            <br>
+            <a href="/download/compressed_{{ timestamp }}.jpg" class="download-btn">Download Compressed Image</a>
+        </div>
+    </div>
+
+    <h2>SVD Matrix Visualization (First 10 components)</h2>
+    <div class="matrices">
+        {% for img in matrix_images %}
+            <div class="matrix">
+                <img src="data:image/png;base64,{{ img }}" alt="Matrix">
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
